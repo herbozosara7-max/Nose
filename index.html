@@ -1,0 +1,41 @@
+# DOCTIPAY - Sistema de Juego v1.0
+# ------------------------------------------
+# Proyecto: Simulador de Batalla por Turnos
+# Repositorio: GitHub
+# ------------------------------------------
+
+import random
+import time
+
+def ejecutar_juego():
+    print("--- SISTEMA DOCTIPAY INICIADO ---")
+    print("¡Bienvenido al duelo de gladiadores!\n")
+    
+    jugador_vida = 100
+    rival_vida = 100
+    
+    while jugador_vida > 0 and rival_vida > 0:
+        # Turno del Jugador
+        daño_jugador = random.randint(10, 25)
+        rival_vida -= daño_jugador
+        print(f"⚔️ Has atacado al rival. Daño: {daño_jugador} | Vida Rival: {max(0, rival_vida)}")
+        
+        if rival_vida <= 0:
+            print("\n🏆 ¡VICTORIA! El rival ha caído.")
+            break
+            
+        time.sleep(1) # Pausa para que se pueda leer
+        
+        # Turno del Rival
+        daño_rival = random.randint(8, 22)
+        jugador_vida -= daño_rival
+        print(f"💥 El rival te golpea. Daño: {daño_rival} | Tu Vida: {max(0, jugador_vida)}")
+        print("-" * 30)
+        
+        if jugador_vida <= 0:
+            print("\n💀 Has sido derrotado. Fin del juego.")
+        
+        time.sleep(1)
+
+if __name__ == "__main__":
+    ejecutar_juego()
